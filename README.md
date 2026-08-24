@@ -22,7 +22,7 @@ Open <http://localhost:3000> in a browser to confirm.
 
 ## Rebuild after a text change (v1.1) and layer caching
 
-Change the response string in `index.js`, then:
+Change the response string in `index.js` (here: `Hello from Node in Docker v1.1`), then:
 
 ```bash
 docker build -t node-demo:1.1 .
@@ -37,4 +37,4 @@ Expected cache behaviour in the build output:
 | `COPY index.js .` | **not cached** | File content changed → checksum differs |
 | `EXPOSE 3000` / `CMD` | rebuilt | Every layer after a cache miss is rebuilt (metadata-only, so effectively instant) |
 
-Actual captured build output is added in `BUILD-LOG.md` once the build has been run.
+See [`BUILD-LOG.md`](BUILD-LOG.md) for the actual captured output and per-layer analysis.
