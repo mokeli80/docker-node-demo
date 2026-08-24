@@ -37,4 +37,4 @@ Expected cache behaviour in the build output:
 | `COPY index.js .` | **not cached** | File content changed → checksum differs |
 | `EXPOSE 3000` / `CMD` | rebuilt | Every layer after a cache miss is rebuilt (metadata-only, so effectively instant) |
 
-See `BUILD-LOG.md` for the actual captured output.
+Actual captured build output is added in `BUILD-LOG.md` once the build has been run.
